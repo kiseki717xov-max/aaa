@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>👾 LOVE LOG</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        :root { 
+            --pixel-pink: #ff007a; 
+            --pixel-purple: #2d1b4e; 
+            --pixel-green: #00ff41; 
+            --pixel-bg: #1a1a2e; 
+        }
+        
+        body { 
+            background-image: url('IMG_5884.jpg'); 
+            background-size: cover;          
+            background-attachment: fixed;    
+            background-position: center;     
+            color: white; 
+            font-family: 'Press Start 2P', cursive; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0; 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 给背景加一个半透明遮罩，防止图片太亮看不清字 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+
+        header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            border: 4px solid var(--pixel-pink); 
+            padding: 20px; 
+            background: rgba(0,0,0,0.85); 
+            z-index: 10; 
+            box-shadow: 8px 8px 0px #000;
+            position: relative;
+        }
+
+        .calendar-wrap { 
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px; 
+            z-index: 10; 
+            max-width: 800px; 
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-wrap { grid-template-columns: 1fr; }
+        }
+
+        .calendar-container { 
+            border: 4px solid #fff; 
+            background: rgba(45, 27, 78, 0.9); /* 增加透明度 */
+            padding: 15px; 
+            box-shadow: 6px 6px 0px var(--pixel-pink); 
+        }
+
+        .month-title { 
+            text-align: center; 
+            margin-bottom: 12px; 
+            font-size: 10px; 
+            color: var(--pixel-green); 
+            border-bottom: 2px solid #444; 
+            padding-bottom: 8px; 
+        }
+
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .weekday { font-size: 6px; text-align: center; color: var(--pixel-pink); margin-bottom: 8px; }
+        .day { 
+            aspect-ratio: 1/1; 
+            border: 1px solid #444; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 8px; 
+            color: #fff; 
+            background: rgba(255,255,255,0.05); 
+        }
+        
+        .special { 
+            border: 2px solid var(--pixel-green); 
+            background: var(--pixel-green); 
+            color: black !important; 
+            cursor: pointer; 
+            position: relative; 
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        .special::after { content: '👾'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 8px; }
+
+        .float-icon { 
+            position: fixed; 
+            font-size: 45px; 
+            z-index: 1; 
+            opacity: 1; 
+            pointer-events: none; 
+            text-shadow: 3px 3px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+        }
+
+        .icon-ship { animation: floatV 22s infinite ease-in-out; right: 5%; }
+        .icon-alien { animation: floatH 28s infinite linear; top: 20%; }
+        .icon-mouse { animation: floatRotate 15s infinite alternate ease-in-out; bottom: 10%; left: 10%; }
+
+        @keyframes floatH { 0% { left: -15%; } 100% { left: 115%; } }
+        @keyframes floatV { 0% { top: 115%; } 100% { top: -15%; } }
+        @keyframes floatRotate { 
+            0% { transform: rotate(-20deg) translate(0,0); } 
+            100% { transform: rotate(20deg) translate(50px, 50px); } 
+        }
+
+        #overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.95); 
+            z-index: 100; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .modal { 
+            background: #000; 
+            border: 4px solid var(--pixel-green); 
+            padding: 25px; 
+            width: 85%; 
+            max-width: 450px; 
+            text-align: center; 
+            box-shadow: 10px 10px 0px #222; 
+        }
+        .modal h2 { font-size: 10px; color: var(--pixel-pink); margin-bottom: 20px; line-height: 1.4; }
+        .modal p { font-size: 10px; line-height: 1.8; color: #fff; text-align: left; margin: 0; }
+        .close-btn { 
+            margin-top: 25px; 
+            background: var(--pixel-pink); 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            font-family: 'Press Start 2P'; 
+            font-size: 8px; 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="float-icon icon-ship">🛸</div>
+    <div class="float-icon icon-alien" style="animation-delay: 2s;">👽</div>
+    <div class="float-icon icon-mouse">🐭</div>
+
+    <header>
+        <h1>LOVE LOG</h1>
+        <p style="font-size: 8px; color: var(--pixel-green); margin-top:10px;">> DECRYPTING ROMANTIC DATA...</p>
+    </header>
+
+    <div class="calendar-wrap" id="main-wrap"></div>
+
+    <div id="overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2 id="modal-date"></h2>
+            <div id="modal-content"></div>
+            <button class="close-btn" onclick="closeModal()">[ RETURN TO BASE ]</button>
+        </div>
+    </div>
+
+<script>
+    const memories = {
+        "2025-10-11": "MISSION: First date. Our first date. We went to the museum, and it was so cold when we came out so you gave me your jacket, then took me through the streets with your bike to your favorite cafe. 🚲",
+        "2025-10-17": "MISSION: My first time at your place, and we played so many board games. 🎲",
+        "2025-10-19": {
+            text: "MISSION: We went to the Lights in Alingsås. The sunset was so beautiful. I thought you were going to kiss me. 🌇",
+            img: "IMG_5885.jpg"
+        },
+        "2025-10-24": {
+            text: "MISSION: Best spaghetti I’ve ever had. 🍝",
+            img: "IMG_5886.jpg"
+        },
+        "2025-10-26": {
+            text: "MISSION: We went to IKEA, and I got my little toy. Sometimes I feel like I'm a little mouse too. 🐭",
+            img: "IMG_5888.jpg"
+        },
+        "2025-10-31": {
+            text: "MISSION: Super delicious meatballs! 🧆",
+            img: "IMG_5889.jpg"
+        },
+        "2025-11-02": "MISSION: Castle date! I realized calling you a 'Venezuela flag' wasn't right. 🇸🇪",
+        "2025-11-04": "MISSION: Your first time at my place. To be honest, I still haven't cleaned that sticky floor or the greasy kitchen ventilation, hehe ",
+        "2025-11-07": "MISSION: First time staying over at your place. Neither of us slept well.",
+        "2025-11-09": {
+            text: "MISSION: Too much kissing. 😳",
+            img: "IMG_5890.jpg"
+        },
+        "2025-11-15": {
+            text: "MISSION: Sea & Castle. Sunset kissing FINALLY!!! ",
+            img: "IMG_5891.jpg"
+        },
+        "2025-11-19": "MISSION: We had rice noodles. You were clumsy with the chopsticks. That night you made my pants dirty (do you still feel embarrassed about that?). 🍜😈",
+        "2025-12-12": "MISSION: Exploding Kittens. I love this game because I win often.",
+        "2025-12-21": "MISSION: We painted mugs together. I love it! Thank you for such a wonderful idea! 🎨",
+        "2026-01-05": "CRITICAL DATA: The first time you said 'I love you'. ❤",
+        "2026-01-10": {
+            text: "MISSION: Walking in the snow and we took our very first photo together! ❄📷",
+            img: "IMG_5892.jpg"
+        }
+    };
+
+    function renderMonth(year, month, startBlank) {
+        const wrap = document.getElementById('main-wrap');
+        const container = document.createElement('div');
+        container.className = 'calendar-container';
+        container.innerHTML = `<div class="month-title">${year}.${month < 10 ? '0'+month : month}</div><div class="days-grid" id="grid-${year}-${month}"></div>`;
+        wrap.appendChild(container);
+        
+        const grid = document.getElementById(`grid-${year}-${month}`);
+        const week = ["SU","MO","TU","WE","TH","FR","SA"];
+        week.forEach(w => grid.innerHTML += `<div class="weekday">${w}</div>`);
+        
+        for(let i=0; i<startBlank; i++) grid.innerHTML += `<div class="day" style="border:none; background:none"></div>`;
+        
+        const daysInMonth = new Date(year, month, 0).getDate();
+        for(let d=1; d<=daysInMonth; d++) {
+            let key = `${year}-${month < 10 ? '0'+month : month}-${d < 10 ? '0'+d : d}`;
+            let isSpecial = memories[key] ? 'special' : '';
+            grid.innerHTML += `<div class="day ${isSpecial}" onclick="showMemory('${key}')">${d}</div>`;
+        }
+    }
+
+    renderMonth(2025, 10, 3); 
+    renderMonth(2025, 11, 6); 
+    renderMonth(2025, 12, 1); 
+    renderMonth(2026, 01, 4);  
+
+    function showMemory(key) {
+        if(memories[key]) {
+            const data = memories[key];
+            document.getElementById('modal-date').innerText = `DATA RECOVERY: ${key}`;
+            
+            let contentHtml = "";
+            if (typeof data === 'string') {
+                contentHtml = `<p>${data}</p>`;
+            } else {
+                contentHtml = `<p>${data.text}</p>`;
+                if (data.img) {
+                    contentHtml += `<img src="${data.img}" style="width:100%; margin-top:15px; border:3px solid var(--pixel-green); box-shadow: 5px 5px 0px #222;">`;
+                }
+            }
+            
+            document.getElementById('modal-content').innerHTML = contentHtml;
+            document.getElementById('overlay').style.display = 'flex';
+        }
+    }
+    
+    function closeModal() { document.getElementById('overlay').style.display = 'none'; }
+</script>
+</body>
+</html>
